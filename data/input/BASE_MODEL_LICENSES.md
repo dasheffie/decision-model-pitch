@@ -10,25 +10,34 @@ The field `base_model_commercial_terms_category` groups the 21 distinct summarie
 
 | Category | Rows | Share | Meaning |
 |---|---:|---:|---|
-| Permissive | 321 | 87.95% | The summary permits commercial use with standard license and notice obligations. |
-| Permissive with component terms | 20 | 5.48% | Commercial use is allowed. A bundled component adds a separate license or notice obligation. |
+| No commercial restrictions | 321 | 87.95% | The reviewed license permits commercial use without a commercial fee, revenue cap or separate approval. Standard license conditions apply. |
+| No commercial restrictions (component notices) | 20 | 5.48% | The same commercial permissions apply. An included component has its own license and notice requirements. |
+| Commercial use not allowed | 9 | 2.47% | The published license excludes commercial use. Separate permission would be needed. |
 | Revenue threshold | 6 | 1.64% | The summary ties a paid commercial license to annual revenue. |
-| Noncommercial only | 5 | 1.37% | The published terms limit use to noncommercial purposes. Commercial use needs separate permission. |
 | Review needed | 5 | 1.37% | The summary flags a specific uncertainty about the parent, component terms, bundled notices or training data. |
-| Research or education only | 4 | 1.10% | The grant limits use to noncommercial research or education as specified in the individual terms. |
 | No fixed weights | 2 | 0.55% | The engine has no learned weights or selects an optional model at runtime. |
 | Use-case restrictions | 1 | 0.27% | Commercial use is subject to a policy that excludes specific applications. |
 | Hosted API | 1 | 0.27% | The provider offers paid API access. No public license for the underlying weights was identified. |
 | **Total** | **365** | **100.00%** | |
 
-Use the category to filter rows, then read the adjacent terms and source for the conditions. The categories describe the base weights. A fine-tune or API can have additional terms.
+**No commercial restrictions** describes the right to use the base weights commercially. Across both categories, 341 rows (93.42%) have no identified license condition specific to commercial use. Copying, modifying or distributing the weights can still carry obligations. Read the adjacent terms and linked agreement for each release.
+
+### Component notices
+
+For 20 rows, the model includes material covered by a second license. The extra conditions apply to the included material. They do not add commercial fees or revenue limits.
+
+| Component license | Rows | Models and components | Required notices |
+|---|---:|---|---|
+| [MIT](https://opensource.org/license/mit) | 17 | The [Ettin rerankers](https://huggingface.co/blog/ettin-reranker) use [Ettin encoders](https://huggingface.co/jhu-clsp/ettin-encoder-150m) (16 rows). [GLiNER2](https://huggingface.co/fastino/gliner2-large-v1/blob/f66477f556414d6d478a2e10e3685c3b4a167475/config.json) uses [DeBERTa](https://huggingface.co/microsoft/deberta-v3-large) (one row). | Keep the copyright and permission notices with copies or substantial portions. |
+| [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0.html) | 3 | [MiMo](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B) uses [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-9B). [UltraVBERT](https://huggingface.co/athrael-soju/UltraVBERT) includes UltraBERT and SigLIP2. [Nemotron Bolt E4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16) uses Gemma 4. | When redistributing, include the license, mark modified files and retain applicable notices, including relevant NOTICE attributions. |
 
 ### Classification rules
 
 1. For rows without a base license, use **Hosted API** for Jev 1.13 and **No fixed weights** for Prumo and Zev.
-2. Use **Review needed** when the terms flag an unresolved issue. This takes priority over a permissive license. The five entries are Copernicus (component notices), Logits Sigma-1 Duo and Mapika Decider (training data), SingVL (exact parent) and GLiFormer (backbone terms).
-3. Use **Research or education only** for FAIR and EXAONE, **Noncommercial only** for CC-BY-NC-4.0, **Revenue threshold** for LFM and **Use-case restrictions** for Gemma Terms of Use. See the individual terms for the permitted activities and the LFM revenue boundary.
-4. For the remaining rows, use **Permissive with component terms** if the summary names a separate component obligation. Otherwise use **Permissive**. Standard notice obligations under the main license alone fall in **Permissive**.
+2. Use **Commercial use not allowed** for Crivo (five CC-BY-NC-4.0 rows), MobileMoE (three FAIR rows) and EXAONE (one row). Their permitted noncommercial activities differ. The original terms retain these distinctions.
+3. Use **Revenue threshold** for LFM and **Use-case restrictions** for Gemma Terms of Use. Both allow some commercial use.
+4. Use **Review needed** when a specific issue remains unresolved. The five entries are Copernicus (component notices), Logits Sigma-1 Duo and Mapika Decider (training data), SingVL (exact parent) and GLiFormer (backbone terms).
+5. For the remaining rows, use **No commercial restrictions (component notices)** if the summary identifies an additional MIT or Apache-2.0 obligation for an included component. Otherwise use **No commercial restrictions**.
 
 ## Commercial terms by license
 
@@ -167,5 +176,4 @@ Match by `engine`. The [origin research](BASE_MODEL_ORIGINS.md#rows-with-no-reco
 - **Copernicus.** [Poindexter Labs](https://www.poindexterlabs.ai/blog/building-decision-models) lists Copernicus-31B, [KnowLine 1.5](https://huggingface.co/PelaAI/KnowLine-31B-Gen1.5), sn92-gen-p5 and [d3-ultra](https://huggingface.co/vllm-sr/d3-ultra). The 57B release declares Apache-2.0. [Another release using sn92-gen-p5](https://huggingface.co/decisionmodels/REAX-1.3) identifies that component as MIT. The combined field flags both obligations. Verify the original component revision and bundled notices before redistribution.
 - **SingVL.** Its publisher names the Qwen3.5 family. [The family inventory](https://github.com/MATSResearch/compute_wiki/blob/master/docs/models-and-compute/open-weights-models.md) lists Apache-2.0 for the published Qwen3.5 sizes. The exact parent remains unspecified. This does not establish a license for SingVL’s own weights.
 - **Training data.** [Mapika](https://huggingface.co/Mapika/decider-2b) and [Logits](https://huggingface.co/logitshq/Logits-Sigma-1-Duo) list restrictions on some training sources. The CSV reports the declared weight license and flags the need for review. [Dinah-0 Apache](https://huggingface.co/Lukitaduarte/dinah-0-apache) is a separate release that excludes the noncommercial sources identified in the original Dinah-0 card.
-- **Upstream notices.** The [Ettin rerankers](https://huggingface.co/blog/ettin-reranker) and [GLiNER2](https://huggingface.co/fastino/gliner2-large-v1/blob/f66477f556414d6d478a2e10e3685c3b4a167475/config.json) use MIT-licensed [Ettin](https://huggingface.co/jhu-clsp/ettin-checkpoints) and [DeBERTa](https://huggingface.co/microsoft/deberta-v3-large) components, respectively. Check notice requirements for included components. [MiMo](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B) and [UltraVBERT](https://huggingface.co/athrael-soju/UltraVBERT) declare MIT over Apache-2.0 components. NVIDIA identifies [Gemma 4 terms](https://gemma.ai/resources/apache-2/) for its Nemotron Bolt E4B base.
 - **GLiFormer.** The [checkpoint](https://huggingface.co/knowledgator/gliformer-large-v1) declares Apache-2.0. The separate license for the underlying `knowledgator/DeBERTa-large-joint-3000` backbone could not be confirmed. See the [model documentation](https://docs.knowledgator.com/docs/frameworks/gliformer/pretrained-models/).
