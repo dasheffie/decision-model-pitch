@@ -2,18 +2,26 @@
 
 ## Current CSV
 
-The CSV has 365 data rows and 40 columns. The first 38 columns retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
+The CSV has 365 data rows and 43 columns. The first 38 columns retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
 
-- **Size:** 126,849 bytes (UTF-8, no byte order mark, LF line endings)
-- **SHA-256:** `0cbb86d8e105658fbea4a561ad10b8c0f295d242e4d003bdf867d4a019ab106d`
-- **Coverage:** 355 rows have a country value. All 365 rows have a primary source URL.
+- **Size:** 196,528 bytes (UTF-8, no byte order mark, LF line endings)
+- **SHA-256:** `38b1d1c9fc262182492f6d8fc9d1fb040dcf15b3b338b6f9f19ce946c722d75e`
+- **Coverage:** 355 rows have a country and 362 have a license value. All 365 rows have commercial terms or an explanation and both primary source URLs.
 
-On 2026-12-09, two columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Match the first table by exact `base_model`. For the 14 rows without a value, match the second table by `engine`. Copy the country and the primary link target, treating a dash as an empty cell.
+On 2026-12-09, two country columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Match the first table by exact `base_model`. For the 14 rows without a value, match the second table by `engine`. Copy the country and the primary link target, treating a dash as an empty cell.
 
 | Column | Meaning |
 |---|---|
 | base_model_country | Country of the base model developer. Joint releases can have two countries separated by ` / `. Empty if unresolved or inapplicable. |
 | base_model_country_source_url | Primary evidence for the country or, when the base is missing or unresolved, the source used to assess it. |
+
+On 2026-12-09, three license columns were appended to [the 40-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/2f34e3b80de1791832d68f71530aee58240945cf/data/input/jev-decision-index-models.csv). All earlier fields remain unchanged. The [license research](BASE_MODEL_LICENSES.md) records the primary and confirming evidence by `base_model`, or by `engine` when `base_model` is empty.
+
+| Column | Meaning |
+|---|---|
+| base_model_license | License of the base weights. Empty for Jev 1.13, Prumo and Zev. For ensembles, see the component notes. |
+| base_model_commercial_terms | Summary of permissions, restrictions and material conditions, or the reason a license cannot be assigned. A fine-tune or API can have separate terms. |
+| base_model_license_source_url | Publisher’s license, model card or documentation used to assess the base. |
 
 ## Original browser export
 
