@@ -7,12 +7,13 @@ Data for a pitch about decision models, based on the
 
 | Path | What it is |
 |---|---|
-| `data/input/jev-decision-index-models.csv` | One row for each of the 365 models on the leaderboard, 38 columns (scores by area, calibration, latency, model metadata). Snapshot of 2026-12-06 (Decision Index 0.4.1). |
-| `data/input/PROVENANCE.md` | Where the CSV came from, how it was built, column meanings, hashes and checks. |
+| [`data/input/jev-decision-index-models.csv`](data/input/jev-decision-index-models.csv) | One row for each of the 365 models on the leaderboard, 40 columns (38 leaderboard fields plus base model country and primary source URL). Snapshot of 2026-12-06 (Decision Index 0.4.1). |
+| [`data/input/PROVENANCE.md`](data/input/PROVENANCE.md) | Where the CSV came from, how it was built, column meanings, hashes and checks. |
+| [`data/input/BASE_MODEL_ORIGINS.md`](data/input/BASE_MODEL_ORIGINS.md) | Primary and confirming sources for 85 distinct base models and the 14 rows with no recorded base. |
 
 ## Data license
 
-The source leaderboard states no license for its data. The CSV is a copy of
+The source leaderboard states no license for its data. The first 38 CSV columns reproduce
 that data, and the copyright stays with its owner. See
 [`data/input/PROVENANCE.md`](data/input/PROVENANCE.md) for the source and how
 to get the original file.

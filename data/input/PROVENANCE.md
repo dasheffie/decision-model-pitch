@@ -1,6 +1,23 @@
 # Provenance: jev-decision-index-models.csv
 
-## Summary
+## Current CSV
+
+The CSV has 365 data rows and 40 columns. The first 38 columns retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
+
+- **Size:** 126,849 bytes (UTF-8, no byte order mark, LF line endings)
+- **SHA-256:** `0cbb86d8e105658fbea4a561ad10b8c0f295d242e4d003bdf867d4a019ab106d`
+- **Coverage:** 355 rows have a country value. All 365 rows have a primary source URL.
+
+On 2026-12-09, two columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Match the first table by exact `base_model`. For the 14 rows without a value, match the second table by `engine`. Copy the country and the primary link target, treating a dash as an empty cell.
+
+| Column | Meaning |
+|---|---|
+| base_model_country | Country of the base model developer. Joint releases can have two countries separated by ` / `. Empty if unresolved or inapplicable. |
+| base_model_country_source_url | Primary evidence for the country or, when the base is missing or unresolved, the source used to assess it. |
+
+## Original browser export
+
+The following summary and extraction code describe the 38-column browser export. The initial Git commit used uppercase `TRUE` and `FALSE` and added a final LF. That version has 110,514 bytes and SHA-256 `d9444e51bbc7b9e3ae00a6e26a6f2a74d65ca70fb87f51b788fdb8927d2027d8`. Lowercasing the Boolean field and removing the final LF reproduces the export hash below.
 
 - **File:** `jev-decision-index-models.csv`
 - **Content:** one row for each of the 365 models in the Jev Decision Index leaderboard, with 38 columns.
@@ -44,11 +61,11 @@ https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/344ca60cb
    - `calibration_ece_pct`: the source `calibration.ece` was multiplied by 100 and rounded to 1 decimal place. This matches the "Calibration" column on the website.
    - All other numbers are as in the source.
 5. Text values that contain a comma, a double quote or a line break are in double quotes, and inner double quotes are doubled (RFC 4180).
-6. Empty cells mean that the source value was `null` or not present.
+6. In the original export, empty cells mean that the source value was `null` or not present.
 7. The rows were sorted by `public_only_score`, highest first.
 8. Chrome saved the file to the Downloads folder.
 
-## Columns
+## Original columns
 
 | Column | Source field | Note |
 |---|---|---|
@@ -177,7 +194,7 @@ await hx(window.__csv);   // CSV hash
 await hx(raw);            // source file hash
 ```
 
-To check the CSV, run `sha256sum jev-decision-index-models.csv` (Linux) or `shasum -a 256 jev-decision-index-models.csv` (macOS).
+To check the current CSV against the hash at the top, run `sha256sum jev-decision-index-models.csv` (Linux) or `shasum -a 256 jev-decision-index-models.csv` (macOS).
 
 ## Checks
 
