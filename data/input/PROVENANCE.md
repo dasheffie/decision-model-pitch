@@ -1,0 +1,196 @@
+# Provenance: jev-decision-index-models.csv
+
+## Summary
+
+- **File:** `jev-decision-index-models.csv`
+- **Content:** one row for each of the 365 models in the Jev Decision Index leaderboard, with 38 columns.
+- **Size:** 110,513 bytes (UTF-8, no byte order mark, LF line endings)
+- **SHA-256:** `e15b8573edf3f0acf569118cbd4847ed2c176710c52b21d54fd4a8db31aaecc6`
+- **Created:** 2026-12-09, about 22:31 UTC (15:31 America/Phoenix)
+- **Created by:** Claude (Anthropic AI assistant), on request of the user, in the user's Chrome browser.
+
+## Source
+
+| Item | Value |
+|---|---|
+| Website | https://huggingface.co/spaces/multimodalart/jev-decision-index |
+| Space owner | multimodalart |
+| Source file | `data/index.json` in the Space repository |
+| Source URL | https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json |
+| Space commit (revision) | `344ca60cb325e76ebcf7014e4347e334e5cf74a6` |
+| Space last modified | 2026-12-06T14:16:13Z |
+| Source file size | 4,954,524 bytes |
+| Source file SHA-256 | `67e8cd57283a21cff2e2d1f181772eed2733a476f780ad0de93379cd1504c1f0` |
+| `generated_utc` (in the file) | 2026-12-06T14:10:12Z |
+| Index label | Decision Index 0.4.1 |
+| Edition | release-v4 |
+| Jev version | jev-1.14.0 |
+
+The source file is a static file in the Space. It is not a documented API. Its structure can change without notice.
+
+To get the same source file, use the commit in place of `main`:
+
+```
+https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/344ca60cb325e76ebcf7014e4347e334e5cf74a6/data/index.json
+```
+
+## Method
+
+1. JavaScript in the browser tab of the Space downloaded `data/index.json` (branch `main`).
+2. The script read the `models` list (365 entries). It made one CSV row from each entry.
+3. The script copied the values from the fields in the table below. It did not calculate new values, except for the unit changes in step 4.
+4. Unit changes:
+   - Area scores (`*_skill`, `*_raw`): the source value (0 to 1) was multiplied by 100 and rounded to 1 decimal place. This matches the website.
+   - `calibration_ece_pct`: the source `calibration.ece` was multiplied by 100 and rounded to 1 decimal place. This matches the "Calibration" column on the website.
+   - All other numbers are as in the source.
+5. Text values that contain a comma, a double quote or a line break are in double quotes, and inner double quotes are doubled (RFC 4180).
+6. Empty cells mean that the source value was `null` or not present.
+7. The rows were sorted by `public_only_score`, highest first.
+8. Chrome saved the file to the Downloads folder.
+
+## Columns
+
+| Column | Source field | Note |
+|---|---|---|
+| name | `name` | Display name |
+| long_name | `long_name` | |
+| variant | `variant` | |
+| engine | `engine` | Internal identifier |
+| base_model | `meta.base_model` | Empty for 14 models |
+| technique | `meta.technique_name`, else `meta.technique` | For example, autoregressive |
+| kind | `meta.kind` | |
+| served_params | `meta.served_params` | Number of parameters |
+| params_estimated | `meta.params_estimated` | true if the parameter count is an estimate |
+| model_url | `meta.model_url` | |
+| code_url | `meta.code_url` | |
+| weights_repo | `meta.weights_repo` | |
+| served_checkpoint | `meta.served_checkpoint` | |
+| public_only_score | `scores.public_skill` | "Public only" score on the website |
+| balanced_skill | `scores.balanced_skill` | |
+| breadth_skill | `scores.breadth_skill` | |
+| balanced_raw | `scores.balanced_raw` | |
+| knowledge_skill … games_skill | `categories[id].skill` × 100 | Area columns on the website |
+| knowledge_raw … games_raw | `categories[id].raw` × 100 | |
+| calibration_ece_pct | `calibration.ece` × 100 | "Calibration" on the website |
+| calibration_brier | `calibration.brier` | Fraction, 0 to 1 |
+| calibration_acc | `calibration.acc` | Fraction, 0 to 1 |
+| calibration_conf | `calibration.conf` | Fraction, 0 to 1 |
+| latency_median_ms | `latency.median` | Milliseconds |
+| latency_p95_ms | `latency.p95` | Milliseconds |
+| latency_mean_ms | `latency.mean` | Milliseconds |
+| coverage | `coverage` | Fraction of the benchmarks done |
+| completed | `completed` | Number from the source. Its meaning is not documented. |
+
+## Code
+
+The code ran in four steps in the Chrome DevTools context of the Space page (https://huggingface.co/spaces/multimodalart/jev-decision-index), with top-level `await`. Below is the code as it ran, with line breaks added for reading.
+
+### Step 1: Load the source file
+
+```js
+const d = await fetch('/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json')
+  .then(r => r.json());
+window.__jev = d;
+```
+
+### Step 2: Build the CSV
+
+```js
+const d = window.__jev;
+const cats = d.categories.map(c => c.id);   // knowledge, language, retrieval, tools, arts, games
+const esc = v => {
+  if (v === null || v === undefined) return '';
+  const s = String(v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
+const r2 = v => v == null ? null : Math.round(v * 1000) / 10;   // fraction -> percent, 1 decimal
+const head = ['name','long_name','variant','engine','base_model','technique','kind',
+  'served_params','params_estimated','model_url','code_url','weights_repo','served_checkpoint',
+  'public_only_score','balanced_skill','breadth_skill','balanced_raw',
+  ...cats.map(c => c + '_skill'), ...cats.map(c => c + '_raw'),
+  'calibration_ece_pct','calibration_brier','calibration_acc','calibration_conf',
+  'latency_median_ms','latency_p95_ms','latency_mean_ms','coverage','completed'];
+const rows = d.models.map(m => {
+  const mt = m.meta || {}, s = m.scores || {}, c = m.calibration || {}, l = m.latency || {};
+  const cm = Object.fromEntries((m.categories || []).map(x => [x.id, x]));
+  return [m.name, m.long_name, m.variant, m.engine, mt.base_model,
+    mt.technique_name || mt.technique, mt.kind, mt.served_params, mt.params_estimated,
+    mt.model_url, mt.code_url, mt.weights_repo, mt.served_checkpoint,
+    s.public_skill, s.balanced_skill, s.breadth_skill, s.balanced_raw,
+    ...cats.map(k => r2(cm[k]?.skill)), ...cats.map(k => r2(cm[k]?.raw)),
+    c.ece == null ? null : Math.round(c.ece * 1000) / 10, c.brier, c.acc, c.conf,
+    l.median, l.p95, l.mean, m.coverage,
+    typeof m.completed === 'object' ? JSON.stringify(m.completed) : m.completed
+  ].map(esc).join(',');
+});
+rows.sort();
+window.__csv = [head.join(','), ...rows].join('\n');
+```
+
+### Step 3: Sort by Public only score
+
+```js
+const lines = window.__csv.split('\n');
+const head = lines[0];
+const body = lines.slice(1);
+const idx = head.split(',').indexOf('public_only_score');
+const parse = l => {   // minimal CSV line parser
+  const out = []; let cur = '', q = false;
+  for (const ch of l) {
+    if (q) { if (ch == '"') q = false; else cur += ch; }
+    else if (ch == '"') q = true;
+    else if (ch == ',') { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out;
+};
+body.sort((a, b) => (parseFloat(parse(b)[idx]) || -1) - (parseFloat(parse(a)[idx]) || -1));
+window.__csv = [head, ...body].join('\n');
+```
+
+The same step also made a gzip copy of the CSV for a transfer test. That copy was not used and does not change the CSV.
+
+### Step 4: Save the file
+
+```js
+const blob = new Blob([window.__csv], { type: 'text/csv' });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'jev-decision-index-models.csv';
+document.body.appendChild(a);
+a.click();
+a.remove();
+```
+
+### Hashes
+
+The SHA-256 values above came from this code:
+
+```js
+const hx = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+  typeof t === 'string' ? new TextEncoder().encode(t) : t)))
+  .map(b => b.toString(16).padStart(2, '0')).join('');
+const raw = await fetch('/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json')
+  .then(r => r.arrayBuffer());
+await hx(window.__csv);   // CSV hash
+await hx(raw);            // source file hash
+```
+
+To check the CSV, run `sha256sum jev-decision-index-models.csv` (Linux) or `shasum -a 256 jev-decision-index-models.csv` (macOS).
+
+## Checks
+
+- **Row count:** 365 data rows, the same as the number of entries in `models`.
+- **Spot check against the website (2026-12-09):** for "Starlord 9B v2.1 Preview", the CSV and the "Full results" table agree: Public only 79.4, Knowledge 79.0, Language 74.3, Calibration 5.5, latency 27 ms.
+- **Missing values:** all 365 rows have `public_only_score`. 14 rows have no `base_model`.
+
+## Not included
+
+These source fields are not in the CSV: per-benchmark results (`results`, `benchmarks`), `frozen_scores`, `counts`, `lifted`, `gaps`, `pending`, the calibration reliability bins, latency rows, `v03`, and the separate `jev` reference entry. Get them from the source file.
+
+## Limits
+
+- The website does not document all the fields. The column meanings come from the field names and from the spot check above.
+- The data is a copy from the time stated above. The leaderboard can change.
+- The source repository does not state a license for the data. Check with the Space owner before you publish the data again.
