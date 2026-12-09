@@ -2,7 +2,33 @@
 
 The [CSV](jev-decision-index-models.csv) covers 365 leaderboard entries. All 85 distinct names in `base_model` have a license and two sources. For the 14 missing names, see [entries without a recorded base](#entries-without-a-recorded-base). Sources checked on 2026-12-09.
 
-**Scope.** The three license fields describe the base weights. A leaderboard fine-tune, a hosted API, training data, software and optional dependencies can each have different terms. Check the exact release before deployment. The summaries highlight commercial use and redistribution conditions. The linked agreements govern.
+**Scope.** The four license fields describe the base weights. A leaderboard fine-tune, a hosted API, training data, software and optional dependencies can each have different terms. Check the exact release before deployment. The summaries highlight commercial use and redistribution conditions. The linked agreements govern.
+
+## Commercial terms categories
+
+The field `base_model_commercial_terms_category` groups the 21 distinct summaries in `base_model_commercial_terms`. Each of the 365 leaderboard rows counts once, including repeated bases and the three rows with no weight license. Percentages use all 365 rows and are rounded to two decimal places.
+
+| Category | Rows | Share | Meaning |
+|---|---:|---:|---|
+| Permissive | 321 | 87.95% | The summary permits commercial use with standard license and notice obligations. |
+| Permissive with component terms | 20 | 5.48% | Commercial use is allowed. A bundled component adds a separate license or notice obligation. |
+| Revenue threshold | 6 | 1.64% | The summary ties a paid commercial license to annual revenue. |
+| Noncommercial only | 5 | 1.37% | The published terms limit use to noncommercial purposes. Commercial use needs separate permission. |
+| Review needed | 5 | 1.37% | The summary flags a specific uncertainty about the parent, component terms, bundled notices or training data. |
+| Research or education only | 4 | 1.10% | The grant limits use to noncommercial research or education as specified in the individual terms. |
+| No fixed weights | 2 | 0.55% | The engine has no learned weights or selects an optional model at runtime. |
+| Use-case restrictions | 1 | 0.27% | Commercial use is subject to a policy that excludes specific applications. |
+| Hosted API | 1 | 0.27% | The provider offers paid API access. No public license for the underlying weights was identified. |
+| **Total** | **365** | **100.00%** | |
+
+Use the category to filter rows, then read the adjacent terms and source for the conditions. The categories describe the base weights. A fine-tune or API can have additional terms.
+
+### Classification rules
+
+1. For rows without a base license, use **Hosted API** for Jev 1.13 and **No fixed weights** for Prumo and Zev.
+2. Use **Review needed** when the terms flag an unresolved issue. This takes priority over a permissive license. The five entries are Copernicus (component notices), Logits Sigma-1 Duo and Mapika Decider (training data), SingVL (exact parent) and GLiFormer (backbone terms).
+3. Use **Research or education only** for FAIR and EXAONE, **Noncommercial only** for CC-BY-NC-4.0, **Revenue threshold** for LFM and **Use-case restrictions** for Gemma Terms of Use. See the individual terms for the permitted activities and the LFM revenue boundary.
+4. For the remaining rows, use **Permissive with component terms** if the summary names a separate component obligation. Otherwise use **Permissive**. Standard notice obligations under the main license alone fall in **Permissive**.
 
 ## Commercial terms by license
 

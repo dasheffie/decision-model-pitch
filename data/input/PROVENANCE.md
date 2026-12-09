@@ -2,11 +2,11 @@
 
 ## Current CSV
 
-The CSV has 365 data rows and 43 columns. The first 38 columns retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
+The CSV has 365 data rows and 44 columns. The first 38 columns retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
 
-- **Size:** 196,528 bytes (UTF-8, no byte order mark, LF line endings)
-- **SHA-256:** `38b1d1c9fc262182492f6d8fc9d1fb040dcf15b3b338b6f9f19ce946c722d75e`
-- **Coverage:** 355 rows have a country and 362 have a license value. All 365 rows have commercial terms or an explanation and both primary source URLs.
+- **Size:** 201,184 bytes (UTF-8, no byte order mark, LF line endings)
+- **SHA-256:** `fe7d4fd2a6f57396b1c7f3cd751cdc6fc91f79f1339a47f754f06aef50ca3542`
+- **Coverage:** 355 rows have a country and 362 have a license value. All 365 rows have a commercial terms category, terms or an explanation, and both primary source URLs.
 
 On 2026-12-09, two country columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Match the first table by exact `base_model`. For the 14 rows without a value, match the second table by `engine`. Copy the country and the primary link target, treating a dash as an empty cell.
 
@@ -21,7 +21,10 @@ On 2026-12-09, three license columns were appended to [the 40-column CSV](https:
 |---|---|
 | base_model_license | License of the base weights. Empty for Jev 1.13, Prumo and Zev. For ensembles, see the component notes. |
 | base_model_commercial_terms | Summary of permissions, restrictions and material conditions, or the reason a license cannot be assigned. A fine-tune or API can have separate terms. |
+| base_model_commercial_terms_category | One of nine categories derived from the adjacent commercial terms. See the [classification rules and distribution](BASE_MODEL_LICENSES.md#commercial-terms-categories). |
 | base_model_license_source_url | Publisher’s license, model card or documentation used to assess the base. |
+
+On 2026-12-09, the commercial terms category was inserted after `base_model_commercial_terms` in the [43-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/8fc53c084b1887153c9d7718b5e2fa347899c70a/data/input/jev-decision-index-models.csv). Each distinct summary maps to one category. The original 43 fields and row order remain unchanged.
 
 ## Original browser export
 
