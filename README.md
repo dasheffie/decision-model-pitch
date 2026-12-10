@@ -3,6 +3,24 @@
 Data for a pitch about decision models, based on the
 [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index) leaderboard.
 
+## Interactive presentation
+
+[Download index.html](https://github.com/dasheffie/decision-model-pitch/raw/refs/heads/main/index.html) and open the file in a browser. The presentation works offline. Only the source links need a connection.
+
+- **Cost & performance** compares the lowest compatible hourly GPU rental with the selected metric. Hover for a summary or select a point for prices, license terms and sources. Use the model count to search the plotted entries, including overlapping points.
+- **Compare skills** shows up to three models on the same six axes. Select a model in each column. Use the left and right arrow keys to switch views.
+- **Coverage** includes all 365 CSV rows. The chart uses the 347 rows with prices. The other 18 are listed separately and follow the same country and license filters.
+
+The default view excludes Chinese bases and any entry marked `Commercial use not allowed` or `Review needed` on either release. It keeps conditional licenses, including d1-2B’s revenue threshold. The frontier updates after these filters. It keeps the best result at each price only if it improves on all cheaper results. Exact ties stay together. The reference stays visible even when another model beats it.
+
+### Score sources
+
+The default metric, `balanced_skill`, matches the index’s Full score for every CSV row. The index weights private tests of familiar skills at 60% and private tasks in new domains at 40%. The public alternative uses `public_only_score`. The area choices use the five public `*_skill` columns. Confidence error and median response time use `calibration_ece_pct` and `latency_median_ms` with lower values preferred.
+
+The CSV does not contain the private breakdown. The [refresh script](scripts/refresh_presentation.py) joins the matching [index snapshot](https://huggingface.co/spaces/multimodalart/jev-decision-index/tree/344ca60cb325e76ebcf7014e4347e334e5cf74a6/data) by `engine`. It takes the two private component scores from `v03.json` and computes the five private area scores from `own.json` using the index’s [private chart calculation](https://huggingface.co/spaces/multimodalart/jev-decision-index/blob/344ca60cb325e76ebcf7014e4347e334e5cf74a6/index.html#L720). The sixth spoke uses the new-domain score, `eq.O`. Labels use the base lab, with the base publisher or repository owner as a fallback for the CSV’s `Other` group.
+
+After editing the CSV, run `python3 scripts/refresh_presentation.py` from the repository root. It verifies both downloads and checks every model’s Full and public scores before replacing the embedded data. For offline builds, use `--source-dir PATH` with the two original JSON files. A new index edition requires updating the pinned revision, checksums and snapshot notes.
+
 ## Contents
 
 | Path | What it is |
