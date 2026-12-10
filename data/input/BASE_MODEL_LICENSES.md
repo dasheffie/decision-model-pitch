@@ -2,29 +2,32 @@
 
 The [CSV](jev-decision-index-models.csv) covers 365 leaderboard entries. All 85 distinct names in `base_model` have a license and two sources. For the 14 missing names, see [entries without a recorded base](#entries-without-a-recorded-base). Sources checked on 2026-12-09.
 
-**Scope.** The four license fields describe the base weights. A leaderboard fine-tune, a hosted API, training data, software and optional dependencies can each have different terms. Check the exact release before deployment. The summaries highlight commercial use and redistribution conditions. The linked agreements govern.
+**Scope.** The `base_model_*` fields describe the base weights. For a decision model, check its own release terms and any applicable upstream licenses. A fine-tune may add conditions. API access and code can also have separate terms.
+
+For example, the [Ettin reranker](https://huggingface.co/cross-encoder/ettin-reranker-1b-v1) uses Apache-2.0. The publisher of [Crivo-1B](https://huggingface.co/tardellirs/crivo-1b) used that reranker as its base and released the decision model weights under CC-BY-NC-4.0. [Apache-2.0 section 4](https://www.apache.org/licenses/LICENSE-2.0.html) allows different terms for a derivative work while preserving applicable upstream conditions. The Crivo-1B row describes the Ettin base. The category alone cannot establish commercial rights to Crivo-1B.
 
 ## Commercial terms categories
 
-The field `base_model_commercial_terms_category` groups the 21 distinct summaries in `base_model_commercial_terms`. Each of the 365 leaderboard rows counts once, including repeated bases and the three rows with no weight license. Percentages use all 365 rows and are rounded to two decimal places.
+The field `base_model_commercial_terms_category` groups 17 summaries into six categories. Counts cover all 365 leaderboard entries, including repeated bases and three rows without a weight license. Percentages are rounded independently.
 
 | Category | Rows | Share | Meaning |
 |---|---:|---:|---|
-| No commercial restrictions | 321 | 87.95% | The reviewed license permits commercial use without a commercial fee, revenue cap or separate approval. Standard license conditions apply. |
-| No commercial restrictions (component notices) | 20 | 5.48% | The same commercial permissions apply. An included component has its own license and notice requirements. |
-| Commercial use not allowed | 9 | 2.47% | The published license excludes commercial use. Separate permission would be needed. |
-| Revenue threshold | 6 | 1.64% | The summary ties a paid commercial license to annual revenue. |
-| Review needed | 5 | 1.37% | The summary flags a specific uncertainty about the parent, component terms, bundled notices or training data. |
+| No commercial restrictions | 341 | 93.42% | No commercial fee, revenue cap or separate approval identified for these base weights. Standard conditions apply. See `base_model_obligations` for additional notices on 20 rows. |
+| Commercial use not allowed | 10 | 2.74% | Nine published licenses exclude commercial use. Jev 1.13 offers no public weights for self-hosting. Customers can integrate its paid API. |
+| Revenue threshold | 6 | 1.64% | A paid commercial license depends on annual revenue. |
+| Review needed | 5 | 1.37% | The summary flags an unresolved question about the parent, component terms, bundled notices or training data. |
 | No fixed weights | 2 | 0.55% | The engine has no learned weights or selects an optional model at runtime. |
-| Use-case restrictions | 1 | 0.27% | Commercial use is subject to a policy that excludes specific applications. |
-| Hosted API | 1 | 0.27% | The provider offers paid API access. No public license for the underlying weights was identified. |
+| Use-case restrictions | 1 | 0.27% | Gemma 3 270M permits commercial use subject to restrictions on specific activities. |
 | **Total** | **365** | **100.00%** | |
 
-**No commercial restrictions** describes the right to use the base weights commercially. Across both categories, 341 rows (93.42%) have no identified license condition specific to commercial use. Copying, modifying or distributing the weights can still carry obligations. Read the adjacent terms and linked agreement for each release.
+### Jev and Gemma
+
+- **Jev 1.13.** The category refers to commercial use of the weights on your own infrastructure. TypeSafe provides a [hosted endpoint](https://docs.typesafe.ai/models) for `jev-1.13.0`. There is [no public weight download](https://jevai.tools/learn/is-jev-open-source). Sections 2.1–2.3 of the [customer agreement](https://typesafe.ai/legal/mca) allow API integration into customer applications subject to the order and usage limits. They prohibit standalone resale. [API charges](https://typesafe.ai/pricing) apply.
+- **Gemma 3 270M.** The [terms](https://gemma.ai/resources/terms/) and [prohibited use policy](https://gemma.ai/resources/prohibited-use/) cover commercial and noncommercial activity, including model derivatives. The policy prohibits automated decisions affecting rights or well-being in areas such as employment, finance, housing, insurance, healthcare, legal matters and social welfare. Other prohibitions cover rights violations, harmful or illegal activity, deception, privacy abuses and certain sexually explicit content. These restrictions can apply to the decision model itself.
 
 ### Component notices
 
-For 20 rows, the model includes material covered by a second license. The extra conditions apply to the included material. They do not add commercial fees or revenue limits.
+The `base_model_obligations` column records extra notices for the 20 entries below. An empty cell means no separate component notice was assigned in this review. The primary license conditions remain in `base_model_commercial_terms`. Unresolved obligations remain flagged under **Review needed**.
 
 | Component license | Rows | Models and components | Required notices |
 |---|---:|---|---|
@@ -33,11 +36,11 @@ For 20 rows, the model includes material covered by a second license. The extra 
 
 ### Classification rules
 
-1. For rows without a base license, use **Hosted API** for Jev 1.13 and **No fixed weights** for Prumo and Zev.
-2. Use **Commercial use not allowed** for Crivo (five CC-BY-NC-4.0 rows), MobileMoE (three FAIR rows) and EXAONE (one row). Their permitted noncommercial activities differ. The original terms retain these distinctions.
+1. Use **No fixed weights** for Prumo and Zev.
+2. Use **Commercial use not allowed** for Crivo bases (five CC-BY-NC-4.0 rows), MobileMoE (three FAIR rows), EXAONE (one row) and Jev 1.13 (one API-only row). The first nine prohibit commercial use under the published license. Jev is grouped here because public weights are unavailable.
 3. Use **Revenue threshold** for LFM and **Use-case restrictions** for Gemma Terms of Use. Both allow some commercial use.
 4. Use **Review needed** when a specific issue remains unresolved. The five entries are Copernicus (component notices), Logits Sigma-1 Duo and Mapika Decider (training data), SingVL (exact parent) and GLiFormer (backbone terms).
-5. For the remaining rows, use **No commercial restrictions (component notices)** if the summary identifies an additional MIT or Apache-2.0 obligation for an included component. Otherwise use **No commercial restrictions**.
+5. Use **No commercial restrictions** for all remaining rows. Record identified additional MIT and Apache-2.0 component notices in `base_model_obligations`.
 
 ## Commercial terms by license
 
@@ -163,7 +166,7 @@ Match by `engine`. The [origin research](BASE_MODEL_ORIGINS.md#rows-with-no-reco
 | `gs1-9b` | Qwen/Qwen3.5-9B | Apache-2.0 | [License file](https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/LICENSE) | [MATS Research](https://github.com/MATSResearch/compute_wiki/blob/master/docs/models-and-compute/open-weights-models.md) |
 | `gs1-4b` | Qwen/Qwen3.5-4B | Apache-2.0 | [License file](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE) | [MATS Research](https://github.com/MATSResearch/compute_wiki/blob/master/docs/models-and-compute/open-weights-models.md) |
 | `gs1-2b` | Qwen/Qwen3.5-2B | Apache-2.0 | [License file](https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/LICENSE) | [MATS Research](https://github.com/MATSResearch/compute_wiki/blob/master/docs/models-and-compute/open-weights-models.md) |
-| `jev-1.13.0` | Undisclosed base | — | [Agreement](https://typesafe.ai/legal/mca) | [typesafe.ai](https://typesafe.ai/pricing) |
+| `jev-1.13.0` | Hosted API, no public weights | — | [Agreement](https://typesafe.ai/legal/mca) | [TypeSafe models](https://docs.typesafe.ai/models) · [Jev AI Tools](https://jevai.tools/learn/is-jev-open-source) |
 | `gs1-0.8b` | Qwen/Qwen3.5-0.8B | Apache-2.0 | [License file](https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/main/LICENSE) | [MATS Research](https://github.com/MATSResearch/compute_wiki/blob/master/docs/models-and-compute/open-weights-models.md) |
 | `meta-encoder-v1` | meta-models/Muse-Glimmer-30B | Apache-2.0 | [License file](https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/main/LICENSE) | [Publisher card](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
 | `prumo` | No trained weights | — | [Model card](https://huggingface.co/tardellirs/prumo) | [Prumo code](https://github.com/tardellirs/prumo) |
