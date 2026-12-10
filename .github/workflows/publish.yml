@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   pages: write
 
@@ -24,7 +25,7 @@ jobs:
           persist-credentials: false
       - name: Embed the CSV and verify the index snapshot
         run: python3 scripts/refresh_presentation.py
-      - name: Update the published HTML and request a Pages build
+      - name: Publish the HTML and check for a Pages build
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -40,6 +41,17 @@ jobs:
             base64 -w0 index.html | jq -Rs --arg sha "$current" --arg rev "$GITHUB_SHA" \
               '{branch:"gh-pages",sha:$sha,message:("Publish presentation from " + $rev),content:.}' |
               gh api --method PUT "$file" --input - --silent
+            sleep 5
           fi
-          # Token-authored commits do not trigger a Pages build on their own.
-          gh api --method POST "$repo/pages/builds"
+
+          # GitHub can enqueue a branch build automatically. Request one only
+          # if this exact Pages revision has no active or successful build.
+          revision=$(gh api "$repo/git/ref/heads/gh-pages" --jq .object.sha)
+          builds=$(gh api "$repo/actions/runs?head_sha=$revision&event=dynamic" --jq '
+            .workflow_runs[] | select(.name == "pages build and deployment" and
+              (.conclusion == null or .conclusion == "success")) | .id')
+          if [[ -z "$builds" ]]; then
+            gh api --method POST "$repo/pages/builds"
+          else
+            echo "Pages build already queued or complete for $revision."
+          fi
