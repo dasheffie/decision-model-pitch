@@ -2,16 +2,17 @@
 
 ## Current CSV
 
-The CSV has 365 data rows and 51 columns. Columns 1–5 and 8–40 retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
+The CSV has 365 data rows and 53 columns. Columns 1–5 and 8–40 retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
 
-- **Size:** 302,571 bytes (UTF-8, no byte order mark, LF line endings)
-- **SHA-256:** `0fc808711cadfb3da71e12a3e2193f6881ea17c2d2a7c751565d9c4b2eda3fe4`
+- **Size:** 307,162 bytes (UTF-8, no byte order mark, LF line endings)
+- **SHA-256:** `5ace4867dd68d34919053de8677a41eeeb7bcc8ca0d8445b282e78ff4ae48c33`
 - **Base models** — 355 rows have a country and 362 have a license value. All 365 rows have a base model category, a lab label, a commercial terms category, terms or an explanation, and both primary source URLs.
 - **Decision models** — All 365 rows have a license or status, a commercial terms summary, a category and a primary URL. See [evidence coverage](DECISION_MODEL_LICENSES.md#coverage) for the scope of each result.
+- **GPU offers** — 347 rows have a GPU and numeric VRAM capacity. The other 18 have an explicit status and an empty capacity.
 
-On 2026-12-10, `base_model_category` was inserted immediately after `base_model` in the [49-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/e58ecbe6f7147cdb2f68ddd0208be2abc2b4bdf0/data/input/jev-decision-index-models.csv). Removing columns 6 and 7 from the current CSV reproduces that file byte for byte. To reproduce the categories, match the [named bases](BASE_MODEL_ORIGINS.md#named-base-models) by exact `base_model`. For the 14 blank cells, match the [remaining entries](BASE_MODEL_ORIGINS.md#rows-with-no-recorded-base-model) by `engine`. Keep `base_model` unchanged.
+On 2026-12-10, `base_model_category` was inserted immediately after `base_model` in the [49-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/e58ecbe6f7147cdb2f68ddd0208be2abc2b4bdf0/data/input/jev-decision-index-models.csv). Removing columns 6, 7, 52 and 53 from the current CSV reproduces that file byte for byte. To reproduce the categories, match the [named bases](BASE_MODEL_ORIGINS.md#named-base-models) by exact `base_model`. For the 14 blank cells, match the [remaining entries](BASE_MODEL_ORIGINS.md#rows-with-no-recorded-base-model) by `engine`. Keep `base_model` unchanged.
 
-On 2026-12-10, `base_model_lab` was inserted after `base_model_category` in the [50-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/9fddf06f196717a728f1b335424e4a966b35e5f9/data/input/jev-decision-index-models.csv). Removing column 7 reproduces that file byte for byte. Count exact nonempty `base_model` values across all 365 rows. Assign the lab for each checkpoint with five or more occurrences. Use `Other` for all other rows, including the 14 blank base names.
+On 2026-12-10, `base_model_lab` was inserted after `base_model_category` in the [50-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/9fddf06f196717a728f1b335424e4a966b35e5f9/data/input/jev-decision-index-models.csv). Removing columns 7, 52 and 53 reproduces that file byte for byte. Count exact nonempty `base_model` values across all 365 rows. Assign the lab for each checkpoint with five or more occurrences. Use `Other` for all other rows, including the 14 blank base names.
 
 On 2026-12-09, two country columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Use the same matching keys as for the categories. Copy the country and the primary link target. A dash in the country column means an empty cell.
 
@@ -48,6 +49,15 @@ On 2026-12-09, three fields were appended to the [45-column CSV](https://github.
 | decision_model_license_source_url | Primary release license, model card, project documentation or service terms. For unresolved or indirectly reported terms, this identifies the publisher or release to check. |
 
 On 2026-12-10, `decision_model_commercial_terms_category` was inserted immediately after `decision_model_commercial_terms` in the [48-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/f77885cb5f79c1e0a02c754c6e59a1cc56370739/data/input/jev-decision-index-models.csv). Each of the 42 distinct pairs of `decision_model_license` and `decision_model_commercial_terms` maps to one category. This change preserved all 48 existing fields and the original row order.
+
+## Lowest compatible offer
+
+On 2026-12-10, two fields were appended to the [51-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/1a2b3a1955e245d678d1efdb951ebf5d736d86f4/data/input/jev-decision-index-models.csv). Removing columns 52 and 53 reproduces that file byte for byte. The [calculation and sources](GPU_OFFERS.md) document the published self-hosted budget screen, the 20% runtime reserve, exceptions, validation and reproduction commands.
+
+| Column | Meaning |
+|---|---|
+| lowest_compatible_offer_gpu | Lowest hourly rental that passes the screen for the decision model. Values without a GPU are `No fit`, `No GPU required` and `Hosted API only`. |
+| lowest_compatible_offer_ram_gb | Advertised GPU memory in decimal GB. Empty when no offer applies. |
 
 ## Original browser export
 
