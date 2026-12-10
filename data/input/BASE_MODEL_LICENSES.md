@@ -4,7 +4,7 @@ The [CSV](jev-decision-index-models.csv) covers 365 leaderboard entries. All 85 
 
 **Scope.** The `base_model_*` fields describe the base weights. For a decision model, check its own release terms and any applicable upstream licenses. A fine-tune may add conditions. API access and code can also have separate terms.
 
-For example, the [Ettin reranker](https://huggingface.co/cross-encoder/ettin-reranker-1b-v1) uses Apache-2.0. The publisher of [Crivo-1B](https://huggingface.co/tardellirs/crivo-1b) used that reranker as its base and released the decision model weights under CC-BY-NC-4.0. [Apache-2.0 section 4](https://www.apache.org/licenses/LICENSE-2.0.html) allows different terms for a derivative work while preserving applicable upstream conditions. The Crivo-1B row describes the Ettin base. The category alone cannot establish commercial rights to Crivo-1B.
+For example, the [Ettin reranker](https://huggingface.co/cross-encoder/ettin-reranker-1b-v1) uses Apache-2.0. The publisher of [Crivo-1B](https://huggingface.co/tardellirs/crivo-1b) used that reranker as its base and released the decision model weights under CC-BY-NC-4.0. [Apache-2.0 section 4](https://www.apache.org/licenses/LICENSE-2.0.html) allows different terms for a derivative work while preserving applicable upstream conditions. The Crivo-1B row lists Ettin in the base fields and Crivo’s own terms in the [decision model fields](DECISION_MODEL_LICENSES.md). The category alone cannot establish commercial rights to Crivo-1B.
 
 ## Commercial terms categories
 
