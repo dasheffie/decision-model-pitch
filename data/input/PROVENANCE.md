@@ -2,17 +2,20 @@
 
 ## Current CSV
 
-The CSV has 365 data rows and 49 columns. The first 38 columns retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
+The CSV has 365 data rows and 50 columns. Columns 1–5 and 7–39 retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
 
-- **Size:** 290,859 bytes (UTF-8, no byte order mark, LF line endings)
-- **SHA-256:** `022a5abe378abdd174a399e81b3c2db313451610c38e410808784f710218b892`
-- **Base models** — 355 rows have a country and 362 have a license value. All 365 rows have a commercial terms category, terms or an explanation, and both primary source URLs.
+- **Size:** 299,854 bytes (UTF-8, no byte order mark, LF line endings)
+- **SHA-256:** `8cf6f078db1f968dc8428d8da7336aa47e133cfecde238c4429e3496b515c8e9`
+- **Base models** — 355 rows have a country and 362 have a license value. All 365 rows have a base model category, a commercial terms category, terms or an explanation, and both primary source URLs.
 - **Decision models** — All 365 rows have a license or status, a commercial terms summary, a category and a primary URL. See [evidence coverage](DECISION_MODEL_LICENSES.md#coverage) for the scope of each result.
 
-On 2026-12-09, two country columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Match the first table by exact `base_model`. For the 14 rows without a value, match the second table by `engine`. Copy the country and the primary link target, treating a dash as an empty cell.
+On 2026-12-10, `base_model_category` was inserted immediately after `base_model` in the [49-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/e58ecbe6f7147cdb2f68ddd0208be2abc2b4bdf0/data/input/jev-decision-index-models.csv). Removing column 6 reproduces that file byte for byte. To reproduce the categories, match the [named bases](BASE_MODEL_ORIGINS.md#named-base-models) by exact `base_model`. For the 14 blank cells, match the [remaining entries](BASE_MODEL_ORIGINS.md#rows-with-no-recorded-base-model) by `engine`. Keep `base_model` unchanged.
+
+On 2026-12-09, two country columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Use the same matching keys as for the categories. Copy the country and the primary link target. A dash in the country column means an empty cell.
 
 | Column | Meaning |
 |---|---|
+| base_model_category | Primary function of the base checkpoint, or its status when there is no single identified checkpoint. See the [nine categories and distribution](BASE_MODEL_ORIGINS.md#base-model-categories). |
 | base_model_country | Country of the base model developer. Joint releases can have two countries separated by ` / `. Empty if unresolved or inapplicable. |
 | base_model_country_source_url | Primary evidence for the country or, when the base is missing or unresolved, the source used to assess it. |
 
@@ -41,7 +44,7 @@ On 2026-12-09, three fields were appended to the [45-column CSV](https://github.
 | decision_model_commercial_terms_category | One of the six base model category labels, assigned from the decision release’s own license and terms. See [classification rules and distribution](DECISION_MODEL_LICENSES.md#commercial-terms-categories). |
 | decision_model_license_source_url | Primary release license, model card, project documentation or service terms. For unresolved or indirectly reported terms, this identifies the publisher or release to check. |
 
-On 2026-12-10, `decision_model_commercial_terms_category` was inserted immediately after `decision_model_commercial_terms` in the [48-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/f77885cb5f79c1e0a02c754c6e59a1cc56370739/data/input/jev-decision-index-models.csv). Each of the 42 distinct pairs of `decision_model_license` and `decision_model_commercial_terms` maps to one category. Removing the new column reproduces the previous CSV byte for byte, including the original row order.
+On 2026-12-10, `decision_model_commercial_terms_category` was inserted immediately after `decision_model_commercial_terms` in the [48-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/f77885cb5f79c1e0a02c754c6e59a1cc56370739/data/input/jev-decision-index-models.csv). Each of the 42 distinct pairs of `decision_model_license` and `decision_model_commercial_terms` maps to one category. This change preserved all 48 existing fields and the original row order.
 
 ## Original browser export
 
