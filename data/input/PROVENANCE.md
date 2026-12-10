@@ -2,20 +2,23 @@
 
 ## Current CSV
 
-The CSV has 365 data rows and 50 columns. Columns 1–5 and 7–39 retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
+The CSV has 365 data rows and 51 columns. Columns 1–5 and 8–40 retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
 
-- **Size:** 299,854 bytes (UTF-8, no byte order mark, LF line endings)
-- **SHA-256:** `8cf6f078db1f968dc8428d8da7336aa47e133cfecde238c4429e3496b515c8e9`
-- **Base models** — 355 rows have a country and 362 have a license value. All 365 rows have a base model category, a commercial terms category, terms or an explanation, and both primary source URLs.
+- **Size:** 302,571 bytes (UTF-8, no byte order mark, LF line endings)
+- **SHA-256:** `0fc808711cadfb3da71e12a3e2193f6881ea17c2d2a7c751565d9c4b2eda3fe4`
+- **Base models** — 355 rows have a country and 362 have a license value. All 365 rows have a base model category, a lab label, a commercial terms category, terms or an explanation, and both primary source URLs.
 - **Decision models** — All 365 rows have a license or status, a commercial terms summary, a category and a primary URL. See [evidence coverage](DECISION_MODEL_LICENSES.md#coverage) for the scope of each result.
 
-On 2026-12-10, `base_model_category` was inserted immediately after `base_model` in the [49-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/e58ecbe6f7147cdb2f68ddd0208be2abc2b4bdf0/data/input/jev-decision-index-models.csv). Removing column 6 reproduces that file byte for byte. To reproduce the categories, match the [named bases](BASE_MODEL_ORIGINS.md#named-base-models) by exact `base_model`. For the 14 blank cells, match the [remaining entries](BASE_MODEL_ORIGINS.md#rows-with-no-recorded-base-model) by `engine`. Keep `base_model` unchanged.
+On 2026-12-10, `base_model_category` was inserted immediately after `base_model` in the [49-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/e58ecbe6f7147cdb2f68ddd0208be2abc2b4bdf0/data/input/jev-decision-index-models.csv). Removing columns 6 and 7 from the current CSV reproduces that file byte for byte. To reproduce the categories, match the [named bases](BASE_MODEL_ORIGINS.md#named-base-models) by exact `base_model`. For the 14 blank cells, match the [remaining entries](BASE_MODEL_ORIGINS.md#rows-with-no-recorded-base-model) by `engine`. Keep `base_model` unchanged.
+
+On 2026-12-10, `base_model_lab` was inserted after `base_model_category` in the [50-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/9fddf06f196717a728f1b335424e4a966b35e5f9/data/input/jev-decision-index-models.csv). Removing column 7 reproduces that file byte for byte. Count exact nonempty `base_model` values across all 365 rows. Assign the lab for each checkpoint with five or more occurrences. Use `Other` for all other rows, including the 14 blank base names.
 
 On 2026-12-09, two country columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Use the same matching keys as for the categories. Copy the country and the primary link target. A dash in the country column means an empty cell.
 
 | Column | Meaning |
 |---|---|
 | base_model_category | Primary function of the base checkpoint, or its status when there is no single identified checkpoint. See the [nine categories and distribution](BASE_MODEL_ORIGINS.md#base-model-categories). |
+| base_model_lab | Organization or project that released the base checkpoint, grouped by the [five-row cutoff](BASE_MODEL_ORIGINS.md#base-model-labs). |
 | base_model_country | Country of the base model developer. Joint releases can have two countries separated by ` / `. Empty if unresolved or inapplicable. |
 | base_model_country_source_url | Primary evidence for the country or, when the base is missing or unresolved, the source used to assess it. |
 

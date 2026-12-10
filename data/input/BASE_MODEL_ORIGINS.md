@@ -36,6 +36,22 @@ The row counts include all 365 entries. The distinct base counts include each of
 
 Categories checked on 2026-12-10 using the release links below. Shares are rounded independently.
 
+## Base model labs
+
+`base_model_lab` identifies the organization or project that released the named base checkpoint. The cutoff applies to each exact, nonempty `base_model` value before grouping by lab. A checkpoint needs at least five rows to retain its lab label.
+
+| Lab | Distinct named bases | Rows | Share |
+|---|---:|---:|---:|
+| Alibaba | 8 | 176 | 48.22% |
+| Google | 4 | 64 | 17.53% |
+| Sentence Transformers | 1 | 6 | 1.64% |
+| Other | 72 | 119 | 32.60% |
+| **Total** | **85** | **365** | **100.00%** |
+
+The 13 qualifying checkpoints come from three groups. The [Qwen team](https://github.com/QwenLM) is part of Alibaba. [Google DeepMind](https://huggingface.co/google/gemma-4-31B-it) developed Gemma. For [Ettin Reranker 150M](https://huggingface.co/cross-encoder/ettin-reranker-150m-v1), the label uses the Sentence Transformers project under which [Tom Aarsen released the rerankers](https://huggingface.co/blog/ettin-reranker).
+
+`Other` covers 105 rows from 72 checkpoints with one to four occurrences, plus 14 rows without a recorded base. Missing names do not count as a shared checkpoint. For example, `Qwen/Qwen3.6-35B-A3B` occurs five times and keeps `Alibaba`. `Qwen/Qwen3.5-9B-Base` occurs four times and falls under `Other`. The counts describe the grouped column, so a lab’s total can exclude its less frequent releases. Shares are rounded independently.
+
 ## Named base models
 
 Match the 351 rows by exact `base_model`. The 85 identifiers below include the three vLLM-SR releases for which no single country could be established.
