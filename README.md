@@ -7,13 +7,13 @@ Data for a pitch about decision models, based on the
 
 | Path | What it is |
 |---|---|
-| [`data/input/jev-decision-index-models.csv`](data/input/jev-decision-index-models.csv) | One row for each of the 365 models on the leaderboard, 48 columns (38 leaderboard fields, seven base model fields and three decision model fields). Snapshot of 2026-12-06 (Decision Index 0.4.1). |
+| [`data/input/jev-decision-index-models.csv`](data/input/jev-decision-index-models.csv) | One row for each of the 365 models on the leaderboard, 49 columns (38 leaderboard fields, seven base model fields and four decision model fields). Snapshot of 2026-12-06 (Decision Index 0.4.1). |
 | [`data/input/PROVENANCE.md`](data/input/PROVENANCE.md) | Where the CSV came from, how it was built, column meanings, hashes and checks. |
 | [`data/input/BASE_MODEL_ORIGINS.md`](data/input/BASE_MODEL_ORIGINS.md) | Primary and confirming sources for 85 distinct base models and the 14 rows with no recorded base. |
 | [`data/input/BASE_MODEL_LICENSES.md`](data/input/BASE_MODEL_LICENSES.md) | Base weight licenses, [commercial terms categories and distribution](data/input/BASE_MODEL_LICENSES.md#commercial-terms-categories), source pairs and exceptions. |
-| [`data/input/DECISION_MODEL_LICENSES.md`](data/input/DECISION_MODEL_LICENSES.md) | Decision release licenses and commercial terms, source pairs for all 365 engines and [verification limits](data/input/DECISION_MODEL_LICENSES.md#coverage). |
+| [`data/input/DECISION_MODEL_LICENSES.md`](data/input/DECISION_MODEL_LICENSES.md) | Decision release licenses, [commercial terms categories and distribution](data/input/DECISION_MODEL_LICENSES.md#commercial-terms-categories), source pairs for all 365 engines and [verification limits](data/input/DECISION_MODEL_LICENSES.md#coverage). |
 
-Check both sets of terms before commercial use. The category applies only to base weights. The decision model can add restrictions, and a code license may cover only the inference engine. See [Crivo-1B, Jev and Gemma](data/input/BASE_MODEL_LICENSES.md).
+Check both sets of terms before commercial use. The two category columns use the same six labels. Each describes its own release. A decision model can add restrictions, and a code license may cover only the inference engine. See [Crivo-1B, Jev and Gemma](data/input/BASE_MODEL_LICENSES.md).
 
 ## Data license
 

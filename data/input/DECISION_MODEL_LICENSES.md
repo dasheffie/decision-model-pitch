@@ -2,7 +2,28 @@
 
 Use the [CSV](jev-decision-index-models.csv) to check both the decision release and its [base model](BASE_MODEL_LICENSES.md). Match the sources below by `engine`. The review covers the 365 entries in the December 6 leaderboard snapshot. Sources were checked on December 9, 2026.
 
-For example, [Crivo-1B](https://huggingface.co/tardellirs/crivo-1b) uses [Ettin](https://huggingface.co/cross-encoder/ettin-reranker-1b-v1) as its base. Ettin permits commercial use under Apache-2.0. Crivo’s published weights require separate permission for commercial use. The CSV category `base_model_commercial_terms_category` describes only the base.
+For example, [Crivo-1B](https://huggingface.co/tardellirs/crivo-1b) uses [Ettin](https://huggingface.co/cross-encoder/ettin-reranker-1b-v1) as its base. Ettin permits commercial use under Apache-2.0. Crivo’s published weights require separate permission for commercial use. The CSV classifies Ettin as `No commercial restrictions` and Crivo-1B as `Commercial use not allowed`.
+
+## Commercial terms categories
+
+`decision_model_commercial_terms_category` uses the [six base model categories](BASE_MODEL_LICENSES.md#commercial-terms-categories). Each label comes from the decision release’s own `decision_model_license` and `decision_model_commercial_terms`. Check both columns of terms before deployment. The decision category differs from the base category on 133 of 365 rows.
+
+| Category | Rows | Share | How to read the label |
+|---|---:|---:|---|
+| No commercial restrictions | 211 | 57.81% | The release permits commercial use. Notice, attribution, redistribution or share-alike conditions can still apply. |
+| Commercial use not allowed | 75 | 20.55% | 74 releases exclude commercial use under the listed terms. Jev 1.13 has no downloadable weights for self-hosting. Its paid API permits commercial integration under separate terms. |
+| Review needed | 62 | 16.99% | 24 licenses cover only code, 19 summaries flag separate training data terms and 19 licenses are reported, pending, unclear or unverified. |
+| Revenue threshold | 15 | 4.11% | Six Fastino, six LFM and three Nace releases require a separate agreement above a financial threshold. |
+| No fixed weights | 2 | 0.55% | Prumo uses rules. Zev runs without weights by default. Check the terms for any optional model. |
+| Use-case restrictions | 0 | 0.00% | No release has activity restrictions as its only commercial limit. The three Nace releases also have financial thresholds. |
+| **Total** | **365** | **100.00%** | Percentages are rounded independently. |
+
+### How overlapping terms were classified
+
+- Use the terms for the published weights, adapter or head if the code has a different license. For example, the Akash code permits commercial use, but the pretrained adapter prohibits it.
+- For code-only entries, use `No fixed weights` when the engine runs without a model by default. Otherwise use `Review needed` because the code license alone does not establish rights to the weights.
+- Use `Review needed` when the publisher’s grant is unconfirmed or the summary explicitly calls for a training data review. A reported license stays in this group even if the reported terms prohibit commercial use.
+- Give a revenue threshold priority over use-case restrictions. Nace also sets a funding threshold, requires separate permission for competitors and restricts specific activities. Read the full terms even when the financial threshold does not apply.
 
 ## Coverage
 

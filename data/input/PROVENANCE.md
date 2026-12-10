@@ -2,12 +2,12 @@
 
 ## Current CSV
 
-The CSV has 365 data rows and 48 columns. The first 38 columns retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
+The CSV has 365 data rows and 49 columns. The first 38 columns retain the values, order and formatting in [the original commit](https://github.com/dasheffie/decision-model-pitch/blob/d6cae56cfab18d7f7081e029924d93ee509a7b88/data/input/jev-decision-index-models.csv).
 
-- **Size:** 281,924 bytes (UTF-8, no byte order mark, LF line endings)
-- **SHA-256:** `31f6086b42b2d68277c34b6f781a38593c2844e8b73d19f9270ab531b6c204f1`
+- **Size:** 290,859 bytes (UTF-8, no byte order mark, LF line endings)
+- **SHA-256:** `022a5abe378abdd174a399e81b3c2db313451610c38e410808784f710218b892`
 - **Base models** — 355 rows have a country and 362 have a license value. All 365 rows have a commercial terms category, terms or an explanation, and both primary source URLs.
-- **Decision models** — All 365 rows have a license or status, a commercial terms summary and a primary URL. See [evidence coverage](DECISION_MODEL_LICENSES.md#coverage) for the scope of each result.
+- **Decision models** — All 365 rows have a license or status, a commercial terms summary, a category and a primary URL. See [evidence coverage](DECISION_MODEL_LICENSES.md#coverage) for the scope of each result.
 
 On 2026-12-09, two country columns were appended using the [base model research](BASE_MODEL_ORIGINS.md). Match the first table by exact `base_model`. For the 14 rows without a value, match the second table by `engine`. Copy the country and the primary link target, treating a dash as an empty cell.
 
@@ -38,7 +38,10 @@ On 2026-12-09, three fields were appended to the [45-column CSV](https://github.
 |---|---|
 | decision_model_license | License or status for the decision release. A code qualifier limits the finding to the implementation. Reported licenses require direct verification. |
 | decision_model_commercial_terms | Commercial permissions, key restrictions and obligations, or an explanation of unresolved rights. Read alongside the applicable base terms. |
+| decision_model_commercial_terms_category | One of the six base model category labels, assigned from the decision release’s own license and terms. See [classification rules and distribution](DECISION_MODEL_LICENSES.md#commercial-terms-categories). |
 | decision_model_license_source_url | Primary release license, model card, project documentation or service terms. For unresolved or indirectly reported terms, this identifies the publisher or release to check. |
+
+On 2026-12-10, `decision_model_commercial_terms_category` was inserted immediately after `decision_model_commercial_terms` in the [48-column CSV](https://github.com/dasheffie/decision-model-pitch/blob/f77885cb5f79c1e0a02c754c6e59a1cc56370739/data/input/jev-decision-index-models.csv). Each of the 42 distinct pairs of `decision_model_license` and `decision_model_commercial_terms` maps to one category. Removing the new column reproduces the previous CSV byte for byte, including the original row order.
 
 ## Original browser export
 
