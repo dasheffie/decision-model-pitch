@@ -5,13 +5,17 @@ Data for a pitch about decision models, based on the
 
 ## Interactive presentation
 
-[Download index.html](https://github.com/dasheffie/decision-model-pitch/raw/refs/heads/main/index.html) and open the file in a browser. The presentation works offline. Only the source links need a connection.
+[Open the live presentation](https://dasheffie.github.io/decision-model-pitch/) or [download index.html](https://github.com/dasheffie/decision-model-pitch/raw/refs/heads/main/index.html) and open the file in a browser. The presentation works offline. Only the source links need a connection.
 
 - **Cost & performance** compares the lowest compatible hourly GPU rental with the selected metric. Hover for a summary or select a point for prices, license terms and sources. Use the model count to search the plotted entries, including overlapping points.
 - **Compare skills** shows up to three models on the same six axes. Select a model in each column. Use the left and right arrow keys to switch views.
 - **Coverage** includes all 365 CSV rows. The chart uses the 347 rows with prices. The other 18 are listed separately and follow the same country and license filters.
 
-The default view excludes Chinese bases and any entry marked `Commercial use not allowed` or `Review needed` on either release. It keeps conditional licenses, including d1-2B’s revenue threshold. The frontier updates after these filters. It keeps the best result at each price only if it improves on all cheaper results. Exact ties stay together. The reference stays visible even when another model beats it.
+The default view shows all eligible priced models. Turn off **Models off the frontier** to see only the frontier and d1-2B. The default filters exclude Chinese bases and any entry marked `Commercial use not allowed` or `Review needed` on either release. It keeps conditional licenses, including d1-2B’s revenue threshold. The frontier updates after these filters. It keeps the best result at each price only if it improves on all cheaper results. Exact ties stay together. The reference stays visible even when another model beats it.
+
+### Publishing
+
+On each push to `main`, [Publish presentation](.github/workflows/publish.yml) rebuilds the embedded data from the CSV and publishes `index.html` through the existing `gh-pages` branch. Edit the presentation on `main`. The [Actions tab](https://github.com/dasheffie/decision-model-pitch/actions) shows the refresh and the subsequent Pages deployment.
 
 ### Score sources
 
@@ -19,7 +23,7 @@ The default metric, `balanced_skill`, matches the index’s Full score for every
 
 The CSV does not contain the private breakdown. The [refresh script](scripts/refresh_presentation.py) joins the matching [index snapshot](https://huggingface.co/spaces/multimodalart/jev-decision-index/tree/344ca60cb325e76ebcf7014e4347e334e5cf74a6/data) by `engine`. It takes the two private component scores from `v03.json` and computes the five private area scores from `own.json` using the index’s [private chart calculation](https://huggingface.co/spaces/multimodalart/jev-decision-index/blob/344ca60cb325e76ebcf7014e4347e334e5cf74a6/index.html#L720). The sixth spoke uses the new-domain score, `eq.O`. Labels use the base lab, with the base publisher or repository owner as a fallback for the CSV’s `Other` group.
 
-After editing the CSV, run `python3 scripts/refresh_presentation.py` from the repository root. It verifies both downloads and checks every model’s Full and public scores before replacing the embedded data. For offline builds, use `--source-dir PATH` with the two original JSON files. A new index edition requires updating the pinned revision, checksums and snapshot notes.
+To update the offline copy on `main` after editing the CSV, run `python3 scripts/refresh_presentation.py` from the repository root. It verifies both downloads and checks every model’s Full and public scores before replacing the embedded data. For offline builds, use `--source-dir PATH` with the two original JSON files. A new index edition requires updating the pinned revision, checksums and snapshot notes.
 
 ## Contents
 

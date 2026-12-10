@@ -1,0 +1,45 @@
+name: Publish presentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-presentation
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Embed the CSV and verify the index snapshot
+        run: python3 scripts/refresh_presentation.py
+      - name: Update the published HTML and request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          if [[ "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" != "$GITHUB_SHA" ]]; then
+            echo "A newer push superseded this run."
+            exit 0
+          fi
+          file="$repo/contents/index.html"
+          current=$(gh api "$file?ref=gh-pages" --jq .sha)
+          if [[ "$(git hash-object index.html)" != "$current" ]]; then
+            base64 -w0 index.html | jq -Rs --arg sha "$current" --arg rev "$GITHUB_SHA" \
+              '{branch:"gh-pages",sha:$sha,message:("Publish presentation from " + $rev),content:.}' |
+              gh api --method PUT "$file" --input - --silent
+          fi
+          # Token-authored commits do not trigger a Pages build on their own.
+          gh api --method POST "$repo/pages/builds"
