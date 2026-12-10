@@ -1,12 +1,21 @@
-"""Rebuild the two offer columns for the December 6 Jev snapshot. See GPU_OFFERS.md."""
+"""Rebuild the four GPU offer and cost columns for the December 6 Jev snapshot. See GPU_OFFERS.md."""
 
 import csv
 import sys
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import NamedTuple
 
-COLUMNS = ("lowest_compatible_offer_gpu", "lowest_compatible_offer_ram_gb")
+COLUMNS = (
+    "lowest_compatible_offer_gpu",
+    "lowest_compatible_offer_ram_gb",
+    "hourly_cost_usd",
+    "cost_per_1m_decisions_usd",
+)
+# Website defaults apply to every GPU, independently of measured single-request latency.
+DECISIONS_PER_BUSY_SECOND = 10
+BUSY_SHARE = Decimal("0.50")
+DECISIONS_PER_PAID_HOUR = 3600 * DECISIONS_PER_BUSY_SECOND * BUSY_SHARE
 RESERVE_PERCENT = 20
 GB = 1_000_000_000
 
@@ -77,13 +86,19 @@ def lowest(weight_bytes, allowed=(), minimum_gb=0):
         and weight_bytes * 100 <= offer.gb * GB * (100 - RESERVE_PERCENT)
     )
     pick = min(candidates, key=lambda g: (g.cents_per_hour, -g.gb), default=None)
-    return (pick.gpu, str(pick.gb)) if pick else ("No fit", "")
+    if pick is None:
+        return "No fit", "", "", ""
+    hourly = Decimal(pick.cents_per_hour) / 100
+    per_million = (hourly * 1_000_000 / DECISIONS_PER_PAID_HOUR).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
+    return pick.gpu, str(pick.gb), f"{hourly:.2f}", f"{per_million:.2f}"
 
 
 def classify(row):
     engine = row["engine"]
     if engine in NO_RENTAL:
-        return NO_RENTAL[engine], ""
+        return NO_RENTAL[engine], "", "", ""
     if engine in PROFILES:
         p = PROFILES[engine]
         return lowest(int(Decimal(p.weight_gb) * GB), p.allowed, p.minimum_gb)

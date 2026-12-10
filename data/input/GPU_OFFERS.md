@@ -4,6 +4,8 @@ The [CSV](jev-decision-index-models.csv) gives a single-GPU rental estimate for 
 
 - `lowest_compatible_offer_gpu` gives the selected GPU or a status.
 - `lowest_compatible_offer_ram_gb` gives the GPU’s advertised VRAM in decimal GB. It is empty for status rows. A value of 80 means the selected card has 80 GB. Model weights, peak GPU memory and host RAM are separate quantities.
+- `hourly_cost_usd` gives the site's hourly rental rate for the selected GPU.
+- `cost_per_1m_decisions_usd` gives the estimated rental cost per million successful decisions. Both cost fields are numeric USD values with two decimal places. They stay empty when the page has no applicable GPU price.
 
 ## How the website selects an offer
 
@@ -13,15 +15,21 @@ The [self-hosted budget page](https://dasheffie.github.io/decision-model-present
 2. Check hardware requirements, including any minimum total memory. Reserve 20% of advertised VRAM for the runtime, activations and cache. Keep the offer if the weight size is at most 80% of VRAM. Compare before display rounding.
 3. Select the lowest hourly rate. At equal rates, prefer more VRAM. Use the page’s December 8–9, 2026 rates without a user override. The shortlist GPU, throughput, utilization, ranking and license status do not select this cell.
 
-| GPU | VRAM (GB) | Weight limit (GB) | USD/hour | Rows |
-|---|---:|---:|---:|---:|
-| RTX A5000 | 24 | 19.2 | 0.27 | 215 |
-| A40 | 48 | 38.4 | 0.59 | 24 |
-| RTX 5090 | 32 | 25.6 | 1.39 | 6 |
-| A100 PCIe | 80 | 64 | 2.09 | 94 |
-| H100 PCIe | 80 | 64 | 2.89 | 8 |
+| GPU | VRAM (GB) | Weight limit (GB) | USD/hour | USD per 1M decisions | Rows |
+|---|---:|---:|---:|---:|---:|
+| RTX A5000 | 24 | 19.2 | 0.27 | 15.00 | 215 |
+| A40 | 48 | 38.4 | 0.59 | 32.78 | 24 |
+| RTX 5090 | 32 | 25.6 | 1.39 | 77.22 | 6 |
+| A100 PCIe | 80 | 64 | 2.09 | 116.11 | 94 |
+| H100 PCIe | 80 | 64 | 2.89 | 160.56 | 8 |
 
 For example, Clef Flash has 19.30 GB of weights. The RTX A5000 allows 19.2 GB, so it fails. Both the A40 and RTX 5090 have enough memory. The A40 costs less. Span-02 needs Blackwell hardware, so it gets the RTX 5090 even though its weights occupy just 16.4 GB.
+
+## How the website calculates costs
+
+[The table](https://github.com/dasheffie/decision-model-presentations/blob/3507945791ee792d622c32eacff1cdd9685fddde/index.html#L782-L793) assumes 10 successful decisions per second while busy and 50% utilization for every model. Those defaults yield 3,600 × 10 × 0.50 = 18,000 decisions per paid GPU-hour. The [cost formula](https://github.com/dasheffie/decision-model-presentations/blob/3507945791ee792d622c32eacff1cdd9685fddde/index.html#L530) is `hourly_cost_usd × 1,000,000 / 18,000`, rounded to cents at the end.
+
+For example, Clef Flash on the A40 costs $0.59 per hour. At the default throughput, that gives $32.78 per million decisions. All models assigned the same GPU have the same estimated costs. The calculation excludes license fees and other operating expenses. Replace the throughput and utilization assumptions with measurements before budgeting for a deployment.
 
 ## How the screen extends to this snapshot
 
@@ -62,11 +70,11 @@ For FP8 configurations below, assume native FP8 weights and activations on the R
 
 ## Verification and limits
 
-The published page was rendered with all origins visible and default rental settings. The calculation reproduced all 23 open-model offer cells, including the two Hopper-only Nemotron Diffusion servers. Neither server is in this CSV. Matching exact model URLs, release URLs or versioned engine IDs yielded 17 common entries. All 17 results agreed, including Drex v2.0’s `No fit`.
+The published page was rendered with all origins visible and default rental settings. The calculation reproduced the offers and both cost fields for all 23 open checkpoints, including the two Hopper-only Nemotron Diffusion servers. Neither server is in this CSV. Matching exact model URLs, release URLs or versioned engine IDs yielded 17 common entries. All 17 results agreed, including Drex v2.0’s `No fit`.
 
 Treat the remaining entries as estimates. The screen does not prove that the software will run on the card, that commercial use is allowed or that a specific workload will fit. Check actual peak memory, startup requirements, runtime support, price and availability before renting.
 
-From the repository root, run these commands to reproduce the CSV with Python 3.9 or later. The script accepts the original 51 columns or the current file and writes to standard output.
+From the repository root, run these commands to reproduce the CSV with Python 3.9 or later. The script accepts the 51-, 53- or 55-column file and writes to standard output.
 
 ```sh
 python3 scripts/lowest_compatible_offer.py data/input/jev-decision-index-models.csv > /tmp/jev-offers.csv

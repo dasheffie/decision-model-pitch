@@ -7,8 +7,8 @@ Data for a pitch about decision models, based on the
 
 | Path | What it is |
 |---|---|
-| [`data/input/jev-decision-index-models.csv`](data/input/jev-decision-index-models.csv) | One row for each of the 365 models on the leaderboard, 53 columns (38 leaderboard fields, nine base model fields, four decision model fields and two GPU offer fields). Snapshot of 2026-12-06 (Decision Index 0.4.1). |
-| [`data/input/GPU_OFFERS.md`](data/input/GPU_OFFERS.md) | Lowest compatible GPU and advertised VRAM in GB. Includes the [rebuild script](scripts/lowest_compatible_offer.py), five rental offers, model-specific inputs and results for all 365 entries. |
+| [`data/input/jev-decision-index-models.csv`](data/input/jev-decision-index-models.csv) | One row for each of the 365 models on the leaderboard, 55 columns (38 leaderboard fields, nine base model fields, four decision model fields and four GPU offer and cost fields). Snapshot of 2026-12-06 (Decision Index 0.4.1). |
+| [`data/input/GPU_OFFERS.md`](data/input/GPU_OFFERS.md) | Lowest compatible GPU, advertised VRAM, hourly cost and rental cost per million decisions. Includes the [rebuild script](scripts/lowest_compatible_offer.py), five rental offers, model-specific inputs and results for all 365 entries. |
 | [`data/input/PROVENANCE.md`](data/input/PROVENANCE.md) | Where the CSV came from, how it was built, column meanings, hashes and checks. |
 | [`data/input/BASE_MODEL_ORIGINS.md`](data/input/BASE_MODEL_ORIGINS.md) | [Base model categories](data/input/BASE_MODEL_ORIGINS.md#base-model-categories), [lab counts and cutoff](data/input/BASE_MODEL_ORIGINS.md#base-model-labs), and origin sources for 85 named bases and 14 rows without a recorded base. |
 | [`data/input/BASE_MODEL_LICENSES.md`](data/input/BASE_MODEL_LICENSES.md) | Base weight licenses, [commercial terms categories and distribution](data/input/BASE_MODEL_LICENSES.md#commercial-terms-categories), source pairs and exceptions. |
