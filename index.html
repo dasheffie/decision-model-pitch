@@ -119,6 +119,15 @@ h2 { font-size:22px; letter-spacing:-.03em; overflow-wrap:anywhere; line-height:
 #body p+p { margin-top:10px }
 #body h3 { color:var(--ink); margin:20px 0 5px; font-size:16px }
 #body h3:first-child { margin-top:0 }
+.method-weights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:14px; margin:14px 0; background:var(--mint); border-radius:8px }
+.method-weights dt { color:var(--deep); font-size:22px; font-weight:650; line-height:1.2 }
+.method-weights dd { margin:4px 0 0; font-size:14px; line-height:1.35 }
+.method-notes { margin-top:18px }
+.method-notes details { border-top:1px solid var(--line) }
+.method-notes summary { padding:12px 0; cursor:pointer; font-weight:600; color:var(--ink) }
+.method-notes summary::marker { color:var(--green) }
+.method-notes summary:focus-visible { outline:3px solid #299bcd; outline-offset:2px }
+.method-notes details[open] { padding-bottom:14px }
 #body .stat { border-bottom:1px solid var(--line); padding:6px 0; font-size:14px }
 #body .stat:last-child { border-bottom:0 }
 .links { display:flex; flex-wrap:wrap; align-items:center; gap:15px; margin-bottom:14px }
@@ -742,23 +751,47 @@ function browse(missing,query='') {
 $('#unpriced').onclick=()=>browse(true);
 $('#count').onclick=()=>browse(false);
 $('#method').onclick=()=>openDialog('Methodology',`
-  <h3>Reading the chart</h3>
-  <p>Look toward the upper left for better results at lower cost. At each price, the Pareto frontier keeps the best model only if it beats every cheaper option. Models tied at the same price share a point. The line connects separate offers.</p>
-  <p>LiquidAI d1-2B stays visible as a reference. Hover for a summary or select a point for its sources. Use the model list to inspect overlapping dots.</p>
-  <h3>Choosing a score</h3>
-  <p>The Jev Decision Index calls the overall score its Full score. It combines two private test results on a common scale. Familiar skills count for 60% and new domains for 40%. Public tests contribute no points to this score.</p>
-  <p>Public scores adjust for guessing. A score of 0 corresponds to random guessing and 100 to perfect answers. The five individual skills in the menu use public tests. The six-spoke charts use the index’s private tests, including new domains.</p>
-  <p>Confidence error and median response time are better when lower. The response times come from the index tests, which used different hardware. Small score differences can reflect test sampling.</p>
-  <h3>Which models appear?</h3>
-  <p>Labels pair the base lab with the decision model. For bases grouped as Other, we use the base publisher or repository owner when available. The China switch uses the base developer’s country. Unconfirmed origins remain in view.</p>
-  <p>Both licenses matter. By default, a commercial ban or unresolved terms on either model exclude the entry. Revenue limits and use restrictions can still apply, including a revenue threshold for d1-2B. Check both sources before deployment.</p>
-  <h3>GPU pricing</h3>
-  <p>Each price is the lowest hourly GPU rental in the CSV that meets the estimated memory requirement. Of 365 models, 15 fit none of the offers, two need no GPU and one is API-only. The per-million estimate assumes 10 decisions per busy second and 50% utilization.</p>
-  <h3>Sources</h3>
-  <div class="links">${link('https://huggingface.co/spaces/multimodalart/jev-decision-index/tree/344ca60cb325e76ebcf7014e4347e334e5cf74a6','Index snapshot')}
-  ${link('https://github.com/dasheffie/decision-model-pitch/blob/main/data/input/PROVENANCE.md','CSV fields')}
-  ${link('https://github.com/dasheffie/decision-model-pitch/blob/main/data/input/GPU_OFFERS.md','GPU estimates')}</div>
-  <p>Use the left and right arrow keys to switch views.</p>`);
+  <h3>What the overall score measures</h3>
+  <p>The Jev Decision Index 0.4.1 calls it the <strong>Full score</strong>. It measures how well a model handles fresh cases that test familiar skills and how well those skills carry over to new settings.</p>
+  <dl class="method-weights" aria-label="Weights in the Full score">
+    <div><dt>60%</dt><dd>Private tests of familiar skills</dd></div>
+    <div><dt>40%</dt><dd>Private tasks in new domains</dd></div>
+    <div><dt>0%</dt><dd>Public benchmarks</dd></div>
+  </dl>
+  <p>${link('https://multimodalart-jev-decision-index.static.hf.space/index.html#private','How the Full score works')}</p>
+  <div class="method-notes">
+    <details>
+      <summary>What do new-domain tasks tell us?</summary>
+      <p>The 60% component uses new cases to test skills covered by the public benchmarks. The 40% component tests decisions in subject areas outside the public suite. The maintainers say some tasks draw on broad knowledge. Others test when the model should answer yes and when it should answer no.</p>
+      <p>A strong new-domain score is evidence of breadth. The individual tasks, domains and their weights are undisclosed, so a model’s score alone cannot tell us how well it will handle a particular business decision.</p>
+    </details>
+    <details>
+      <summary>How are the scores combined?</summary>
+      <p>The maintainers use 21 untuned reference models to put both private scores on the public index scale. For example, one standard deviation above the reference average on a private test set maps to one standard deviation above the reference average on the public index. They then apply the 60% and 40% weights.</p>
+      <p><strong>d1-2B in this presentation</strong><br>60% × ${ref.same.toFixed(2)} for familiar skills + 40% × ${ref.spokes[5].toFixed(2)} for new domains = <strong>${ref.balanced_skill.toFixed(2)} overall</strong> (rounded).</p>
+      <p>All public benchmark results have zero direct weight. ContractNLI, HLE and cfcolor appear only in the public index. The leaderboard lists no private same-skill counterpart for these three.</p>
+    </details>
+    <details>
+      <summary>Who runs the private tests?</summary>
+      <p>The Decision Index maintainers run them. Hugging Face hosts the leaderboard under the account of Apolinário Passos, a Hugging Face engineer.</p>
+      <p>The model developer submits a complete public run, the inference code and settings, and access to the model. The maintainers check the public results and run the model on the private tasks themselves. They publish a combined new-domain score for each model and keep the test cases private.</p>
+      <p>${link('https://github.com/apolinario/decision-index#submitting-a-model-to-the-leaderboard','How the maintainers evaluate submissions')}</p>
+    </details>
+    <details>
+      <summary>How do I read the charts?</summary>
+      <p>The five individual skills in the metric menu use public tests. Those scores adjust for guessing. Zero corresponds to random guessing and 100 to perfect answers. In Compare skills, five spokes show private familiar-skill scores. The sixth shows the combined new-domain score.</p>
+      <p>Confidence error and median response time are better when lower. The response times come from index tests that used different hardware. Small score differences can reflect which cases were tested.</p>
+      <p>On the cost chart, look toward the upper left for better results at lower cost. At each price, the Pareto frontier keeps the best model only if it beats every cheaper option. Models tied at the same price share a point. The line connects separate offers.</p>
+      <p>LiquidAI d1-2B stays visible as a reference. Hover for a summary or select a point for its sources. Use the model list to inspect overlapping dots. Use the left and right arrow keys to switch views.</p>
+    </details>
+    <details>
+      <summary>Which models and prices appear?</summary>
+      <p>Labels pair the base lab with the decision model. For bases grouped as Other, we use the base publisher or repository owner when available. The China switch uses the base developer’s country. Unconfirmed origins remain in view.</p>
+      <p>Both licenses matter. By default, a commercial ban or unresolved terms on either model exclude the entry. Revenue limits and use restrictions can still apply, including a revenue threshold for d1-2B. Check both sources before deployment.</p>
+      <p>Each price is the lowest hourly GPU rental in the CSV that meets the estimated memory requirement. Of 365 models, 15 fit none of the offers, two need no GPU and one is API-only. The per-million estimate assumes 10 decisions per busy second and 50% utilization.</p>
+      <p>${link('https://huggingface.co/spaces/multimodalart/jev-decision-index/tree/344ca60cb325e76ebcf7014e4347e334e5cf74a6','Index snapshot')} · ${link('https://github.com/dasheffie/decision-model-pitch/blob/main/data/input/PROVENANCE.md','CSV fields')} · ${link('https://github.com/dasheffie/decision-model-pitch/blob/main/data/input/GPU_OFFERS.md','GPU estimates')}</p>
+    </details>
+  </div>`);
 $('#full').hidden=!document.fullscreenEnabled;
 $('#full').onclick=async()=>{
   try {
